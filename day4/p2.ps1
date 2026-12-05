@@ -2,7 +2,9 @@ function Test-Code {
     [OutputType([int])]
     param([string]$code)
     for ($i = 0; $i -le $code.length; $i++) {
-        [string[]]$chunks = $code -split "(.{$i})" | Where-Object { $_ }
+        [string[]]$chunks = for ($j = 0; $j -lt $code.length; $j += ($i + 1)) {
+            $code.Substring($j, [Math]::Min($i + 1, $code.length - $j))
+        }
         [string[]]$preferred = ("?" * ($i + 1)).ToCharArray()
         [bool]$allmatch = $true
         foreach ($chunk in $chunks) {
@@ -26,7 +28,7 @@ function Test-Code {
             }
         }
         if ($allmatch) {
-            return ($i -eq 0) ? 1 : $i
+            return $i + 1
         }
     }
     throw "No match found for code $code"
