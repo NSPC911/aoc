@@ -32,7 +32,7 @@ function Test-Code {
     throw "No match found for code $code"
 }
 
-((Get-Content input) -split "`n") | Where-Object { $_ -ne "" } | ForEach-Object {
+(Get-Content input) | Where-Object { $_ -ne "" } | ForEach-Object {
     Test-Code $_
 } | Measure-Object -Sum | Select-Object -Expand Sum
 

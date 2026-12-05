@@ -33,6 +33,6 @@ function Test-Code {
 }
 
 # yeah so the way to solve p2 is just add another bracket and join the lines together
-(-join ((Get-Content input) -split "`n")) | Where-Object { $_ -ne "" } | ForEach-Object {
+(-join (Get-Content input)) | Where-Object { $_ -ne "" } | ForEach-Object {
     Test-Code $_
 } | Measure-Object -Sum | Select-Object -Expand Sum
